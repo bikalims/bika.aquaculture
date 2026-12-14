@@ -1,6 +1,7 @@
 <tal:report
   i18n:domain="bika.aquaculture"
   define="collection view/collection;
+          same_case python:view.is_batch_unique_2(collection);
           primarymodel python:collection[0];
           laboratory view/laboratory;
           coa_num view/get_coa_number;
@@ -232,13 +233,15 @@
     }
     </style>
   </tal:css>
+  <!-- COA preview needs the number even when only a warning is shown. -->
+  <span name="coa_num" tal:content="coa_num" style="display:none"></span>
   <!-- Batch error message start -->
-  <tal:render condition="python:not view.is_batch_unique(collection)">
+  <tal:render condition="not:same_case">
     <div>
       <h1 i18n:translate=""> Samples are not from the same Case </h1>
     </div>
   </tal:render>
-  <tal:render condition="python:not view.is_sps_unique(collection)">
+  <tal:render condition="python:same_case and not view.is_sps_unique(collection)">
     <div>
       <h1 i18n:translate=""> Samples are not from the same Animal Location </h1>
     </div>
@@ -256,7 +259,7 @@
 </tal:verifiers>
 
   <!-- HEADER -->
- <tal:same_verifier condition="python:view.is_verifier_unique(collection)[0] and view.is_batch_unique(collection) and view.is_sps_unique(collection)">
+ <tal:same_verifier condition="python:same_case and view.is_sps_unique(collection) and view.is_verifier_unique(collection)[0]">
   <tal:render condition="python:True">
     <div class="row section-header no-gutters">
       <!-- Header Table -->
@@ -313,7 +316,6 @@
                         </div>
                       </div>
                     </address>
-                   <span name='coa_num' tal:content="python: coa_num" style="display:none"/>
                   </td>
                 </tr>
               </table>

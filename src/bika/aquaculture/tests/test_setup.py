@@ -190,9 +190,22 @@ class TestAquaculture(unittest.TestCase):
         self.assertEqual("001", sample.getField("PoolID").get(sample))
         sample.getField("PoolID").set(sample, "002")
         self.assertEqual("002", sample.getField("PoolID").get(sample))
-        self.render_report(sample)
+        values.pop("Batch")
+        values["ClientSampleID"] = "Fish 2"
+        unassigned = create_analysisrequest(client, self.request, values,
+                                            [service.UID()])
+        self.assertFalse(unassigned.getBatch())
+        self.render_report(sample, unassigned)
 
-    def render_report(self, sample):
+    def assert_hidden_coa(self, html):
+        from bs4 import BeautifulSoup
+        nodes = BeautifulSoup(html, "html.parser").find_all(
+            attrs={"name": "coa_num"})
+        self.assertEqual(len(nodes), 1)
+        self.assertTrue(nodes[0].get_text(strip=True))
+        self.assertEqual(nodes[0]["style"], "display:none")
+
+    def render_report(self, sample, unassigned):
         from base64 import b64decode
         from plone.namedfile.file import NamedBlobImage
         from bika.coa.interfaces import IBikaCOALayer
@@ -216,6 +229,7 @@ class TestAquaculture(unittest.TestCase):
         model = view.to_model(sample.UID())
         path = resource_filename("bika.aquaculture", "reports/AquaCultureMulti.pt")
         html = view.render_multi_report([model], path, "A4", "portrait")
+        self.assert_hidden_coa(html)
         for text in ("Farm disclaimer", "Farm A", "Screening", "Tilapia",
                      "Pond 1", "Fish 1"):
             self.assertIn(text, html)
@@ -235,3 +249,12 @@ class TestAquaculture(unittest.TestCase):
         html = view.render_multi_report([model], path, "A4", "landscape")
         self.assertIn("AccreditationBodyLogo.png", html)
         self.assertNotIn(logo_url, html)
+
+        other = view.to_model(unassigned.UID())
+        for group in ([other], [model, other], [other, model]):
+            html = view.render_multi_report(group, path, "A4", "landscape")
+            self.assert_hidden_coa(html)
+            self.assertIn("Samples are not from the same Case", html)
+            self.assertNotIn("Samples are not from the same Animal Location",
+                             html)
+            self.assertNotIn("Final Report", html)
