@@ -30,3 +30,5 @@ report.html
 .tox/
 venv/
 # excludes
+
+/checkouts/

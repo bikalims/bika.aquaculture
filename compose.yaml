@@ -1,0 +1,15 @@
+services:
+  aqua:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: bika.aquaculture:4.3-candidate
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      PASSWORD: ${PASSWORD:?Set PASSWORD for the Aqua instance}
+      PLONE_SITE: aqua
+    volumes:
+      - aqua-data:/data
+volumes:
+  aqua-data:

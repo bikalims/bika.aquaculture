@@ -1,92 +1,126 @@
-.. This README is meant for consumption by humans and pypi. Pypi can render rst files so please do not use Sphinx features.
-   If you want to learn more about writing documentation, please check out: http://docs.plone.org/about/documentation_styleguide.html
-   This text does not appear on pypi or github. It is a comment.
-
-.. image:: https://travis-ci.org/collective/bika.aquaculture.svg?branch=master
-    :target: https://travis-ci.org/collective/bika.aquaculture
-
-.. image:: https://coveralls.io/repos/github/collective/bika.aquaculture/badge.svg?branch=master
-    :target: https://coveralls.io/github/collective/bika.aquaculture?branch=master
-    :alt: Coveralls
-
-.. image:: https://img.shields.io/pypi/v/bika.aquaculture.svg
-    :target: https://pypi.python.org/pypi/bika.aquaculture/
-    :alt: Latest Version
-
-.. image:: https://img.shields.io/pypi/status/bika.aquaculture.svg
-    :target: https://pypi.python.org/pypi/bika.aquaculture
-    :alt: Egg Status
-
-.. image:: https://img.shields.io/pypi/pyversions/bika.aquaculture.svg?style=plastic   :alt: Supported - Python Versions
-
-.. image:: https://img.shields.io/pypi/l/bika.aquaculture.svg
-    :target: https://pypi.python.org/pypi/bika.aquaculture/
-    :alt: License
-
-
 ================
 bika.aquaculture
 ================
 
-Tell me what your product does
+Bika Aquaculture extends SENAITE for laboratories that handle aquatic
+animal samples. A case groups related samples so staff can record their
+origin, track testing and issue a Certificate of Analysis (COA).
 
 Features
 --------
 
-- Can be bullet points
-
+- Manage species, life stages and purposes of testing.
+- Group samples by case (batch) and record animal locations.
+- Generate multi-sample certificates with the Aquaculture report template.
 
 Examples
 --------
 
-This add-on can be seen in action at the following sites:
-- Is there a page on the internet where everybody can see the features?
-
+For a shipment of shrimp samples, create a case and register the samples
+against it. Record the species and life stage. Once results are verified,
+select samples from the same case and animal location and preview the
+certificate using the ``AquaCultureMulti.pt`` template.
 
 Documentation
 -------------
 
-Full documentation for end users can be found in the "docs" folder, and is also available online at http://docs.plone.org/foo/bar
-
+For a local installation, see `Running Aquaculture with Docker`_.
+For an existing SENAITE site, follow `Installation`_ below.
 
 Translations
 ------------
 
-This product has been translated into
-
-- Klingon (thanks, K'Plai)
-
+Translation files and the message template are in
+``src/bika/aquaculture/locales/``.
 
 Installation
 ------------
 
-Install bika.aquaculture by adding it to your buildout::
+For a compatible SENAITE installation, add ``bika.aquaculture`` to the
+existing Buildout eggs. Check the dependency revisions in this repository's
+``buildout.cfg`` before installing::
 
     [buildout]
-
-    ...
-
-    eggs =
+    eggs +=
         bika.aquaculture
 
+Run ``bin/buildout``, restart the instance and activate Bika Aquaculture
+in the Plone Add-ons control panel.
 
-and then running ``bin/buildout``
+Running Aquaculture with Docker
+-------------------------------
 
+The Ingwe 4.3 candidate builds from this checkout using Docker Compose.
+A full build and fresh installation still need verification.
+
+Quick start
+~~~~~~~~~~~
+
+With Docker and the Compose plugin installed, run these commands in Bash
+from the repository root::
+
+    read -rsp 'Aqua admin password: ' PASSWORD
+    export PASSWORD
+    docker compose up --build
+
+Once the site is ready, open http://localhost:8080/aqua and sign in as
+``admin`` with the password you entered. The port is bound to localhost.
+
+Rebuilding and stopping
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Run ``docker compose up --build`` again after editing the add-on. Docker
+uses the local source and the dependency revisions in ``buildout.cfg``.
+The local image is named ``bika.aquaculture:4.3-candidate``.
+
+Press Ctrl+C to stop the foreground process. In the same shell, remove
+the containers with::
+
+    docker compose down
+
+The named volume ``aqua-data`` keeps site data between runs. Back it up
+before upgrading. Running ``docker compose down -v`` deletes the volume.
+
+Backup and recovery
+~~~~~~~~~~~~~~~~~~~
+
+See the Bika LIMS `Production Backup and Restore Procedure
+<https://github.com/bikalims/bika.lims/blob/main/docs/production-backup-and-restore.md>`_.
+
+The guide covers Buildout-managed installations. Adapt its commands to
+your Docker storage layout.
+
+For Aquaculture, the Compose service is ``aqua`` and its ``aqua-data``
+volume is mounted at ``/data``. Back up ``filestorage`` and ``blobstorage``
+together and verify the restore in a separate volume before upgrading.
+
+Upgrading
+~~~~~~~~~
+
+Test the target revision on the restored copy with outgoing email
+disabled. Use a separate Compose project for the test and stop the
+original service if both use port 8080. In the test project, rebuild
+with ``docker compose up -d --build``. In Plone's Add-ons
+control panel, review and apply the available upgrades. Check sample
+storage, historical PDF and CSV downloads, and a new COA preview.
+
+Only repeat the upgrade on the original site after the test succeeds
+and you have a current backup. Stop the trial first to free port 8080.
+If the upgrade fails, restore the pre-upgrade backup into a fresh volume
+with the matching code revision. Run ``unset PASSWORD`` when finished.
 
 Contribute
 ----------
 
-- Issue Tracker: https://github.com/collective/bika.aquaculture/issues
-- Source Code: https://github.com/collective/bika.aquaculture
-- Documentation: https://docs.plone.org/foo/bar
-
+- Source code: https://github.com/bikalims/bika.aquaculture
+- Issue tracker: https://github.com/bikalims/bika.aquaculture/issues
 
 Support
 -------
 
-If you are having issues, please let us know.
-We have a mailing list located at: project@example.com
-
+When reporting a problem, include the Git revision, installation method
+and steps to reproduce it. Remove passwords and laboratory or client
+data from logs and screenshots.
 
 License
 -------
