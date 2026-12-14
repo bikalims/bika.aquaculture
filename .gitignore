@@ -32,3 +32,4 @@ venv/
 # excludes
 
 /checkouts/
+/.env

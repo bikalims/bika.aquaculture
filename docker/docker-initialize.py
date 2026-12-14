@@ -239,7 +239,7 @@ CORS_TEMPLACE = """<configure
 
 BUILDOUT_TEMPLATE = """
 [buildout]
-extends = buildout.cfg
+extends = release.cfg
 user=admin:{password}
 find-links += {findlinks}
 develop += {develop}

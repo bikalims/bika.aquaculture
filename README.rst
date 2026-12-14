@@ -1,9 +1,10 @@
 ================
-bika.aquaculture
+Bika Aquaculture
 ================
 
-Bika Aquaculture extends SENAITE for laboratories that handle aquatic
-animal samples. A case groups related samples so staff can record their
+Bika Aquaculture extends SENAITE and several Bika add-ons built on
+SENAITE, including ``bika.coa`` and ``bika.extras``. It helps laboratories
+manage aquatic animal samples. A case groups related samples so staff can record their
 origin, track testing and issue a Certificate of Analysis (COA).
 
 Features
@@ -11,7 +12,7 @@ Features
 
 - Manage species, life stages and purposes of testing.
 - Group samples by case (batch) and record animal locations.
-- Generate multi-sample certificates with the Aquaculture report template.
+- Generate multi-sample certificates with the Bika Aquaculture report template.
 
 Examples
 --------
@@ -24,7 +25,7 @@ certificate using the ``AquaCultureMulti.pt`` template.
 Documentation
 -------------
 
-For a local installation, see `Running Aquaculture with Docker`_.
+For a local installation, see `Running Bika Aquaculture with Docker`_.
 For an existing SENAITE site, follow `Installation`_ below.
 
 Translations
@@ -47,8 +48,8 @@ existing Buildout eggs. Check the dependency revisions in this repository's
 Run ``bin/buildout``, restart the instance and activate Bika Aquaculture
 in the Plone Add-ons control panel.
 
-Running Aquaculture with Docker
--------------------------------
+Running Bika Aquaculture with Docker
+------------------------------------
 
 The Ingwe 4.3 candidate builds from this checkout using Docker Compose.
 A full build and fresh installation still need verification.
@@ -56,21 +57,36 @@ A full build and fresh installation still need verification.
 Quick start
 ~~~~~~~~~~~
 
-With Docker and the Compose plugin installed, run these commands in Bash
-from the repository root::
+Install Docker with the Compose plugin. In the repository root, create
+a local ``.env`` file beside ``compose.yaml``. Set ``PASSWORD`` to a unique
+password for the initial ``admin`` account. Replace the example value
+before starting Bika Aquaculture::
 
-    read -rsp 'Aqua admin password: ' PASSWORD
-    export PASSWORD
+    PASSWORD=replace-with-your-own-password
+
+Keep ``.env`` private. From the repository root, run::
+
     docker compose up --build
 
 Once the site is ready, open http://localhost:8080/aqua and sign in as
-``admin`` with the password you entered. The port is bound to localhost.
+``admin`` with the password you configured. The port is bound to localhost.
+
+Changing the admin password
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For an existing site, follow the Bika LIMS guide to
+`changing the admin password
+<https://www.bikalims.org/new-manual/some-technical-matters/changing-the-admin-password>`_.
+Editing ``.env`` alone does not reset an existing account.
 
 Rebuilding and stopping
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 Run ``docker compose up --build`` again after editing the add-on. Docker
-uses the local source and the dependency revisions in ``buildout.cfg``.
+uses the local Bika Aquaculture source and the revisions in ``release.cfg``
+for both image builds and container startup. For development, the default
+``buildout.cfg`` pins core repositories and follows the ``ingwe4.3``
+and ``aqua`` branches.
 The local image is named ``bika.aquaculture:4.3-candidate``.
 
 Press Ctrl+C to stop the foreground process. In the same shell, remove
@@ -90,7 +106,7 @@ See the Bika LIMS `Production Backup and Restore Procedure
 The guide covers Buildout-managed installations. Adapt its commands to
 your Docker storage layout.
 
-For Aquaculture, the Compose service is ``aqua`` and its ``aqua-data``
+For Bika Aquaculture, the Compose service is ``aqua`` and its ``aqua-data``
 volume is mounted at ``/data``. Back up ``filestorage`` and ``blobstorage``
 together and verify the restore in a separate volume before upgrading.
 
@@ -107,7 +123,7 @@ storage, historical PDF and CSV downloads, and a new COA preview.
 Only repeat the upgrade on the original site after the test succeeds
 and you have a current backup. Stop the trial first to free port 8080.
 If the upgrade fails, restore the pre-upgrade backup into a fresh volume
-with the matching code revision. Run ``unset PASSWORD`` when finished.
+with the matching code revision.
 
 Contribute
 ----------

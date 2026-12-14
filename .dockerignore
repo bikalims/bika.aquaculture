@@ -5,6 +5,7 @@
 !docker/docker-initialize.py
 !docker/*.txt
 !buildout.cfg
+!release.cfg
 !setup.py
 !setup.cfg
 !README.rst

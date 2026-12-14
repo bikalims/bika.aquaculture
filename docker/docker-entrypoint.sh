@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-: "${PASSWORD:?Set PASSWORD for the Aqua instance}"
+: "${PASSWORD:?Set PASSWORD for the Bika Aquaculture instance}"
 
 COMMANDS="adduser debug fg foreground help kill logreopen logtail reopen_transcript run show status stop wait"
 START="console start restart"

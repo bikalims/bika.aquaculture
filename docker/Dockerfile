@@ -31,9 +31,9 @@ RUN sed -i 's|http://deb.debian.org/debian|https://archive.debian.org/debian|g' 
     && pip install -r $SENAITE_INSTANCE_HOME/requirements.txt
 
 WORKDIR $SENAITE_INSTANCE_HOME
-COPY buildout.cfg setup.py setup.cfg README.rst CONTRIBUTORS.rst CHANGES.rst ./
+COPY buildout.cfg release.cfg setup.py setup.cfg README.rst CONTRIBUTORS.rst CHANGES.rst ./
 COPY src/bika/ src/bika/
-RUN /docker-buildout.sh \
+RUN /docker-buildout.sh -c release.cfg \
     && chown -R senaite:senaite $SENAITE_HOME $SENAITE_DATA \
     # Cleanup
     && apt-get purge -y --auto-remove $(grep -vE "^\s*#" /build_deps.txt  | tr "\n" " ") \
