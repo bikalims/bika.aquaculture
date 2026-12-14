@@ -8,9 +8,4 @@
   <property
       i18n:translate=""
       name="description">A container of Ponds in an area</property>
-  <schema name="schema">
-        <field name="sample_point_location_id">
-            <property name="title">New Field Label</property>
-        </field>
-    </schema>
 </object>

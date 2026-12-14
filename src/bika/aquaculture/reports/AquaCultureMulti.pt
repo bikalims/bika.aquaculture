@@ -4,7 +4,7 @@
           primarymodel python:collection[0];
           laboratory view/laboratory;
           coa_num view/get_coa_number;
-          disclaimer laboratory/COADisclamer|nothing;
+          disclaimer laboratory/coa_disclaimer/output|nothing;
           reporter view/current_user;
           accredited_symbol string:★;
           outofrange_symbol string:⚠;

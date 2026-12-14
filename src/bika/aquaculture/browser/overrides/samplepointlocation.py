@@ -1,6 +1,6 @@
 import collections
 from bika.lims import api
-from bika.lims.permissions import AddSamplePoint
+from senaite.core.permissions import AddSamplePoint
 from senaite.core.catalog import SETUP_CATALOG
 from senaite.samplepointlocations import _
 from senaite.samplepointlocations.browser.samplepointlocation import (

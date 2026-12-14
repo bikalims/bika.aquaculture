@@ -38,6 +38,12 @@
       post_handler=".setuphandlers.uninstall"
       />
 
+  <genericsetup:upgradeStep
+      title="Restore the Laboratory COA disclaimer"
+      source="1.0.1" destination="1.0.2"
+      profile="bika.aquaculture:default"
+      handler=".upgrade.upgrade_1_0_2" />
+
   <utility
       factory=".setuphandlers.HiddenProfiles"
       name="bika.aquaculture-hiddenprofiles"

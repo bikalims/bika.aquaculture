@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <metadata>
-  <version>1.0.1</version>
+  <version>1.0.2</version>
   <dependencies>
     <dependency>profile-bika.extras:default</dependency>
     <dependency>profile-senaite.samplepointlocations:default</dependency>
+    <dependency>profile-bika.coa:default</dependency>
   </dependencies>
 </metadata>

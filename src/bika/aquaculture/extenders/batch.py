@@ -23,7 +23,7 @@ from bika.extras.extenders.fields import ExtLinesField
 from bika.extras.extenders.fields import ExtStringField
 from bika.extras.extenders.fields import ExtUIDReferenceField
 from bika.extras.extenders.fields import ExtDateTimeField
-from bika.lims import FieldEditContact
+from senaite.core.permissions import FieldEditContact
 from bika.lims.interfaces import IBatch
 from senaite.core.catalog import SETUP_CATALOG
 from senaite.core.browser.widgets import DateTimeWidget

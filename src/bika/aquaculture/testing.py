@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-from plone.app.contenttypes.testing import PLONE_APP_CONTENTTYPES_FIXTURE
+import transaction
+from senaite.core.tests.layers import BASE_LAYER_FIXTURE
 from plone.app.robotframework.testing import REMOTE_LIBRARY_BUNDLE_FIXTURE
 from plone.app.testing import (
     applyProfile,
@@ -14,19 +15,21 @@ import bika.aquaculture
 
 class BikaAquacultureLayer(PloneSandboxLayer):
 
-    defaultBases = (PLONE_APP_CONTENTTYPES_FIXTURE,)
+    defaultBases = (BASE_LAYER_FIXTURE,)
 
     def setUpZope(self, app, configurationContext):
-        # Load any other ZCML that is required for your tests.
-        # The z3c.autoinclude feature is disabled in the Plone fixture base
-        # layer.
-        import plone.restapi
+        import bika.coa
+        import bika.extras
+        import senaite.samplepointlocations
 
-        self.loadZCML(package=plone.restapi)
+        self.loadZCML(package=bika.extras)
+        self.loadZCML(package=senaite.samplepointlocations)
+        self.loadZCML(package=bika.coa)
         self.loadZCML(package=bika.aquaculture)
 
     def setUpPloneSite(self, portal):
         applyProfile(portal, "bika.aquaculture:default")
+        transaction.commit()
 
 
 BIKA_AQUACULTURE_FIXTURE = BikaAquacultureLayer()

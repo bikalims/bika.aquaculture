@@ -7,14 +7,9 @@ from bika.aquaculture.config import _
 from bika.aquaculture.config import PROFILE_ID
 from bika.aquaculture.config import logger
 from bika.lims import api
-from senaite.core.content.samplepoint import ISamplePointSchema
 from senaite.core.setuphandlers import add_dexterity_items
-from senaite.samplepointlocations.content.samplepointlocation import (
-    ISamplePointLocation,
-)
-from senaite.samplepointlocations.extenders.samplepoint import (
-    IExtendedSamplePoint,
-)
+
+from bika.aquaculture.extenders.laboratory import BEHAVIOR
 
 
 @implementer(INonInstallable)
@@ -39,7 +34,9 @@ def post_install(context):
 
 def uninstall(context):
     """Uninstall script"""
-    # Do something at the end of the uninstallation of this package.
+    fti = context.aq_inner.aq_parent.portal_types.get("Laboratory")
+    if fti is not None:
+        fti.behaviors = tuple(b for b in fti.behaviors if b != BEHAVIOR)
 
 
 def add_dexterity_setup_items(portal):
@@ -82,7 +79,7 @@ def setup(portal):
     portal["setup"]["batchlabels"].setTitle("Case Labels")
 
     # Methods
-    methods = portal["methods"]
+    methods = senaite_setup.methods
     methods.title = "Protocols"
     methods.reindexObject()
     # Method
@@ -110,19 +107,11 @@ def setup(portal):
     fti.title = _("Specimen Type")
 
     # Sample Points
-    sp_schema = ISamplePointSchema
-    sample_type_filed = sp_schema["sample_types"]
-    sample_type_filed.title = _("Specimen Types")
-    sp_bhv_schema = IExtendedSamplePoint
-    sp_bhv_schema["sample_point_id"].title = _("Pond ID")
-    sp_bhv_schema["sample_point_location"].title = _("Animal Location")
     senaite_setup.samplepoints.setTitle("Ponds")
     fti = pt.get("SamplePoint")
     fti.title = _("Pond")
 
     # SamplePointLocation
-    spl_schema = ISamplePointLocation
-    spl_schema["sample_point_location_id"].title = _("Animal Location ID")
     fti = pt.get("SamplePointLocation")
     actions = fti.listActions()
     for idx, action in enumerate(actions):

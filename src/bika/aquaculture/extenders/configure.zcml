@@ -29,20 +29,22 @@
              provides="archetypes.schemaextender.interfaces.ISchemaExtender"
              factory=".client.ClientSchemaExtender"/>
 
-    <adapter name='bika.aquaculture.method.schemamodifier'
-             provides="archetypes.schemaextender.interfaces.ISchemaModifier"
-             zcml:condition="installed bika.aquaculture"
-             factory=".method.MethodSchemaModifier" />
+    <adapter name="bika.aquaculture.labels"
+             for="* bika.aquaculture.interfaces.IBikaAquacultureLayer
+                  plone.dexterity.browser.base.DexterityExtensibleForm"
+             provides="plone.z3cform.fieldsets.interfaces.IFormExtender"
+             factory=".method.AquacultureLabels" />
 
     <adapter name='bika.aquaculture.client'
              provides="archetypes.schemaextender.interfaces.ISchemaExtender"
              zcml:condition="installed bika.aquaculture"
              factory=".bikasetup.BikaSetupSchemaExtender"/>
 
-    <adapter name='bika.aquaculture.laboratory'
-             provides="archetypes.schemaextender.interfaces.ISchemaExtender"
-             zcml:condition="installed bika.aquaculture"
-             factory=".laboratory.LaboratorySchemaExtender"/>
+    <include package="plone.behavior" file="meta.zcml" />
+    <plone:behavior xmlns:plone="http://namespaces.plone.org/plone"
+                    name="bika.aquaculture.laboratory_disclaimer"
+                    title="Laboratory COA Disclaimer"
+                    provides=".laboratory.ILaboratoryDisclaimer" />
 
   <browser:page
       for="*"

@@ -19,5 +19,6 @@
   <object name="LifeStageFolder" meta_type="Dexterity FTI" />
   <object name="SamplePointLocation" meta_type="Dexterity FTI" />
 
+  <object name="Laboratory" meta_type="Dexterity FTI" />
 </object>
 

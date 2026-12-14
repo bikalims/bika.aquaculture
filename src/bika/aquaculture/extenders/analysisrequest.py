@@ -16,8 +16,8 @@ from bika.aquaculture.interfaces import IBikaAquacultureLayer
 from bika.aquaculture.vocabularies import SEXES
 from bika.extras.extenders.fields import ExtStringField, ExtIntegerField
 from bika.extras.extenders.fields import ExtUIDReferenceField
-from bika.lims import FieldEditContact
-from bika.lims import SETUP_CATALOG
+from senaite.core.permissions import FieldEditContact
+from senaite.core.catalog import SETUP_CATALOG
 from bika.lims.interfaces import IAnalysisRequest
 from bika.lims.interfaces import IBatch
 from bika.lims.browser.widgets import SelectionWidget
