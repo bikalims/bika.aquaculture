@@ -2,10 +2,23 @@
 Bika Aquaculture
 ================
 
-Bika Aquaculture extends SENAITE and several Bika add-ons built on
-SENAITE, including ``bika.coa`` and ``bika.extras``. It helps laboratories
-manage aquatic animal samples. A case groups related samples so staff can record their
-origin, track testing and issue a Certificate of Analysis (COA).
+Bika Aquaculture extends SENAITE and Bika add-ons such as ``bika.coa``
+and ``bika.extras`` for laboratories that handle aquatic animal samples.
+Laboratory staff can group samples into cases, record where they came
+from, track testing and issue a Certificate of Analysis (COA).
+
+Table of contents
+-----------------
+
+- `Quick start`_ with Docker
+- `Installation`_ on an existing SENAITE site
+- `Features`_ and `Examples`_
+- `Changing the admin password`_
+- `Rebuilding and stopping`_
+- `Backup and recovery`_
+- `Upgrading`_
+- `Translations`_
+- `Contribute`_, `Support`_ and `License`_
 
 Features
 --------
@@ -21,12 +34,6 @@ For a shipment of shrimp samples, create a case and register the samples
 against it. Record the species and life stage. Once results are verified,
 select samples from the same case and animal location and preview the
 certificate using the ``AquaCultureMulti.pt`` template.
-
-Documentation
--------------
-
-For a local installation, see `Running Bika Aquaculture with Docker`_.
-For an existing SENAITE site, follow `Installation`_ below.
 
 Translations
 ------------
@@ -51,11 +58,13 @@ in the Plone Add-ons control panel.
 Running Bika Aquaculture with Docker
 ------------------------------------
 
-The Ingwe 4.3 candidate builds from this checkout using Docker Compose.
-A full build and fresh installation still need verification.
+**Ingwe 4.3 release candidate.** A full Docker build and fresh installation
+still need verification.
 
 Quick start
 ~~~~~~~~~~~
+
+**1. Configure the administrator password**
 
 Install Docker with the Compose plugin. In the repository root, create
 a local ``.env`` file beside ``compose.yaml``. Set ``PASSWORD`` to a unique
@@ -64,9 +73,15 @@ before starting Bika Aquaculture::
 
     PASSWORD=replace-with-your-own-password
 
-Keep ``.env`` private. From the repository root, run::
+Keep ``.env`` private.
+
+**2. Build and start Bika Aquaculture**
+
+From the repository root, run::
 
     docker compose up --build
+
+**3. Sign in**
 
 Once the site is ready, open http://localhost:8080/aqua and sign in as
 ``admin`` with the password you configured. The port is bound to localhost.
@@ -75,7 +90,7 @@ Changing the admin password
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 For an existing site, follow the Bika LIMS guide to
-`changing the admin password
+`changing the admin password in Bika LIMS
 <https://www.bikalims.org/new-manual/some-technical-matters/changing-the-admin-password>`_.
 Editing ``.env`` alone does not reset an existing account.
 
