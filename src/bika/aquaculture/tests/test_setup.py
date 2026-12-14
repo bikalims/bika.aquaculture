@@ -193,6 +193,8 @@ class TestAquaculture(unittest.TestCase):
         self.render_report(sample)
 
     def render_report(self, sample):
+        from base64 import b64decode
+        from plone.namedfile.file import NamedBlobImage
         from bika.coa.interfaces import IBikaCOALayer
         from senaite.impress.publishview import PublishView
         from bika.lims.workflow import doActionFor
@@ -217,3 +219,19 @@ class TestAquaculture(unittest.TestCase):
         for text in ("Farm disclaimer", "Farm A", "Screening", "Tilapia",
                      "Pond 1", "Fish 1"):
             self.assertIn(text, html)
+
+        lab = self.portal.setup.laboratory
+        lab.setLaboratoryAccredited(True)
+        lab.setAccreditationBodyLogo(NamedBlobImage(
+            data=b64decode(
+                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4"
+                "2mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="),
+            filename=u"accreditation.png", contentType="image/png"))
+        html = view.render_multi_report([model], path, "A4", "landscape")
+        logo_url = lab.absolute_url() + "/@@images/accreditation_body_logo"
+        self.assertIn('src="%s"' % logo_url, html)
+
+        lab.setAccreditationBodyLogo(None)
+        html = view.render_multi_report([model], path, "A4", "landscape")
+        self.assertIn("AccreditationBodyLogo.png", html)
+        self.assertNotIn(logo_url, html)
