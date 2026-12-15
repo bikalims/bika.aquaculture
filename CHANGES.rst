@@ -2,8 +2,11 @@ Changelog
 =========
 
 
-1.0.2 (unreleased)
+1.0.2 (2026-12-15)
 ------------------
+
+This release introduces Bika Aquaculture for Ingwe 4.3 on SENAITE 2.7.
+It includes a Docker Compose configuration with pinned dependencies.
 
 - Require all samples on a multi-sample COA to share a case. Keep the
   COA number available to the preview when it shows a validation warning.
