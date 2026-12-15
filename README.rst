@@ -59,7 +59,7 @@ in the Plone Add-ons control panel.
 Running Bika Aquaculture with Docker
 ------------------------------------
 
-**Ingwe 4.3 release candidate.** A full Docker build and fresh installation
+**Ingwe 4.3.0.** A full Docker build and fresh installation
 still need verification.
 
 Quick start
@@ -115,7 +115,7 @@ uses the local Bika Aquaculture source and the revisions in ``release.cfg``
 for both image builds and container startup. For development, the default
 ``buildout.cfg`` pins core repositories and follows the ``ingwe4.3``
 and ``aqua`` branches.
-The local image is named ``bika.aquaculture:4.3-candidate``.
+The local image is named ``bikalims/bika.aquaculture:v4.3.0``.
 
 Press Ctrl+C to stop the foreground process. In the same shell, remove
 the containers with::

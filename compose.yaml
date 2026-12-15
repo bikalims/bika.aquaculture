@@ -1,5 +1,5 @@
 x-client: &client
-  image: bika.aquaculture:4.3-candidate
+  image: bikalims/bika.aquaculture:v4.3.0
   healthcheck:
     test:
       - CMD
@@ -20,7 +20,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
-    image: bika.aquaculture:4.3-candidate
+    image: bikalims/bika.aquaculture:v4.3.0
     command: zeo
     volumes:
       - aqua-data:/data
