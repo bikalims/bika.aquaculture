@@ -160,106 +160,84 @@ with the matching code revision.
 Component Versions
 ------------------
 
-Bika Aquaculture for Ingwe 4.3 includes the following SENAITE and Bika
-packages. Package versions identify the Python distributions. Profile
-versions come from each default Plone profile's ``metadata.xml`` and
-determine which upgrades Plone offers. A dash means there is no default
-profile. The GitHub links for dependencies pinned in ``release.cfg``
-open the selected commits.
-
 .. list-table::
    :header-rows: 1
 
    * - Component
-     - Package version
-     - Profile version
+     - Version
      - License
      - Upstream Source
+   * - senaite.core
+     - 2.7.77
+     - GPL-2.0
+     - `GitHub <https://github.com/senaite/senaite.core/tree/ad7f240ea35ba69a16e194f79af0ac4d898c582f>`__
+   * - senaite.app.listing
+     - 2.7.1
+     - GPL-2.0
+     - `GitHub <https://github.com/senaite/senaite.app.listing/tree/cbaa19f95fff265bfcd4754423247d5780508021>`__
    * - bika.aquaculture
-     - 1.0.2
      - 1.0.2
      - GPL-2.0
      - `GitHub <https://github.com/bikalims/bika.aquaculture/tree/v1.0.2>`__
-   * - senaite.core
-     - 2.7.0
-     - 2777
-     - GPL-2.0
-     - `GitHub <https://github.com/senaite/senaite.core/tree/ad7f240ea35ba69a16e194f79af0ac4d898c582f>`__
    * - senaite.lims
      - 2.7.0
-     - 2700
      - GPL-2.0
      - `GitHub <https://github.com/senaite/senaite.lims/tree/f6675a62693bd09c524a87ee8c2b748a4a8d7912>`__
-   * - senaite.app.listing
-     - 2.7.0
-     - 2701
-     - GPL-2.0
-     - `GitHub <https://github.com/senaite/senaite.app.listing/tree/cbaa19f95fff265bfcd4754423247d5780508021>`__
    * - senaite.app.spotlight
-     - 2.7.0
-     - 2705
+     - 2.7.5
      - GPL-2.0
      - `GitHub <https://github.com/senaite/senaite.app.spotlight/tree/ab12cdc7ea2caf424ff3a65420f831d7893e3e8b>`__
    * - senaite.app.supermodel
      - 2.7.0
-     - —
      - GPL-2.0
      - `GitHub <https://github.com/senaite/senaite.app.supermodel/tree/b3379322dd6b0e19ab9a1ca6b24bb306f39e9d72>`__
    * - senaite.impress
-     - 2.7.0
-     - 2705
+     - 2.7.5
      - GPL-2.0
      - `GitHub <https://github.com/senaite/senaite.impress/tree/06934f9141ed80198de6691dd33fe1535b0749ae>`__
    * - senaite.storage
-     - 2.7.0
-     - 2714
+     - 2.7.14
      - GPL-2.0
      - `GitHub <https://github.com/senaite/senaite.storage/tree/a5838e47e5f110a1f92b174749a31aa9fbbcf438>`__
    * - senaite.databox
      - 1.5.0
-     - 1500
      - GPL-2.0
      - `GitHub <https://github.com/senaite/senaite.databox>`__
    * - bika.extras
-     - 1.0.5
      - 1.0.5
      - GPL-2.0
      - `GitHub <https://github.com/bikalims/bika.extras/tree/749cd04322f6c53af7df7416bafdfc7661ec3627>`__
    * - bika.reports
      - 1.0.2
-     - 1002
      - GPL-2.0
      - `GitHub <https://github.com/bikalims/bika.reports/tree/712308c653f5cbfc27f9306bc40b1c3645ace967>`__
    * - bika.ui
-     - 1.0.2
      - 1.0.3
      - GPL-2.0
      - `GitHub <https://github.com/bikalims/bika.ui/tree/de29e8c342cbc1fbd4d392fd1b379ed61a4b0ffd>`__
    * - senaite.instruments
      - 1.0.0
-     - 1000
      - GPL-2.0
      - `GitHub <https://github.com/bikalims/senaite.instruments/tree/cf620387b62648d857adebaf3188d6b6a6eeefbd>`__
    * - senaite.receivedemail
-     - 1.0
-     - 1000
+     - 1.0.0
      - GPL-2.0
      - `GitHub <https://github.com/bikalims/senaite.receivedemail/tree/444d7e76083bc03cd01fa110e63acb50c0cd42e7>`__
    * - senaite.sampleimporter
-     - 1.0.1
      - 1.0.1
      - GPL-2.0
      - `GitHub <https://github.com/bikalims/senaite.sampleimporter/tree/12e1978eff016d792ad75f5f84f36a07c47e4c60>`__
    * - senaite.samplepointlocations
      - 1.0.2
-     - 1.0.2
      - GPL-2.0
      - `GitHub <https://github.com/bikalims/senaite.samplepointlocations/tree/6d1652ac18aed4978992c564ea04c1b533dc5158>`__
    * - bika.coa
      - 2.7.2
-     - 2.7.2
      - GPL-2.0
      - `GitHub <https://github.com/bikalims/bika.coa/tree/e335503d125443b2475302110caf6411749187db>`__
+
+Versions use dotted Plone profile numbers where available and the
+package version otherwise.
 
 Contribute
 ----------
