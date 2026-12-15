@@ -1,6 +1,5 @@
 #!/bin/bash
 set -e
-: "${PASSWORD:?Set PASSWORD for the Bika Aquaculture instance}"
 
 COMMANDS="adduser debug fg foreground help kill logreopen logtail reopen_transcript run show status stop wait"
 START="console start restart"
@@ -11,6 +10,13 @@ mkdir -p /home/senaite/senaitelims/checkouts
 find /data  -not -user senaite -exec chown senaite:senaite {} \+
 find /home/senaite -not -user senaite -exec chown senaite:senaite {} \+
 
+
+# ZEO Server
+if [[ "$1" == "zeo" ]]; then
+  exec gosu senaite bin/$1 fg
+fi
+
+: "${PASSWORD:?Set PASSWORD for the Bika Aquaculture instance}"
 
 # Initializing from environment variables
 gosu senaite python /docker-initialize.py
@@ -35,11 +41,6 @@ if [ -e "custom.cfg" ]; then
   find /data  -not -user senaite -exec chown senaite:senaite {} \+
   find /home/senaite -not -user senaite -exec chown senaite:senaite {} \+
   gosu senaite python /docker-initialize.py
-fi
-
-# ZEO Server
-if [[ "$1" == "zeo"* ]]; then
-  exec gosu senaite bin/$1 fg
 fi
 
 # Instance start

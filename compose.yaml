@@ -1,15 +1,56 @@
+x-client: &client
+  image: bika.aquaculture:4.3-candidate
+  healthcheck:
+    test:
+      - CMD
+      - python
+      - -c
+      - "import urllib2; urllib2.urlopen('http://127.0.0.1:8080/bikalims', timeout=8).close()"
+    start_period: 5m
+    interval: 10s
+    timeout: 10s
+    retries: 12
+
+x-client-env: &client-env
+  ZEO_ADDRESS: zeo:8080
+  PASSWORD: ${PASSWORD:?Set PASSWORD for the Bika Aquaculture instance}
+
 services:
-  aqua:
+  zeo:
     build:
       context: .
       dockerfile: docker/Dockerfile
     image: bika.aquaculture:4.3-candidate
-    ports:
-      - "127.0.0.1:8080:8080"
-    environment:
-      PASSWORD: ${PASSWORD:?Set PASSWORD for the Bika Aquaculture instance}
-      PLONE_SITE: aqua
+    command: zeo
     volumes:
       - aqua-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8080), 3).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  instance1:
+    <<: *client
+    depends_on:
+      zeo:
+        condition: service_healthy
+    environment:
+      <<: *client-env
+      PLONE_SITE: bikalims
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  instance2:
+    <<: *client
+    depends_on:
+      zeo:
+        condition: service_healthy
+      instance1:
+        condition: service_healthy
+    environment: *client-env
+    ports:
+      - "127.0.0.1:8081:8080"
+
 volumes:
   aqua-data:
