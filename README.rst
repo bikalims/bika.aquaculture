@@ -226,10 +226,10 @@ open the selected commits.
      - GPL-2.0
      - `GitHub <https://github.com/bikalims/bika.extras/tree/749cd04322f6c53af7df7416bafdfc7661ec3627>`__
    * - bika.reports
-     - 1.0.1
-     - 1.0.1
+     - 1.0.2
+     - 1002
      - GPL-2.0
-     - `GitHub <https://github.com/bikalims/bika.reports/tree/562a20c9eb3a942e5cc5b9ea0bb20552604d5bc0>`__
+     - `GitHub <https://github.com/bikalims/bika.reports/tree/712308c653f5cbfc27f9306bc40b1c3645ace967>`__
    * - bika.ui
      - 1.0.2
      - 1.0.3

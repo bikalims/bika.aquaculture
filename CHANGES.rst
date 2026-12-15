@@ -8,6 +8,9 @@ Changelog
 This release introduces Bika Aquaculture for Ingwe 4.3 on SENAITE 2.7.
 It includes a Docker Compose configuration with pinned dependencies.
 
+- Start two clients against ZEO. The first creates the bikalims site and
+  activates the default add-ons before the second starts.
+- Pin Bika Reports 1.0.2 for the corrective workflow and catalog upgrade.
 - Require all samples on a multi-sample COA to share a case. Keep the
   COA number available to the preview when it shows a validation warning.
 - Use the accreditation logo URL supplied by SENAITE Impress.
